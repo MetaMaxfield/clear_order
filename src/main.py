@@ -9,8 +9,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.config.ioc.di import get_providers
 from src.config.logging import setup_logging
+from src.presentation.api.rest.v1.routers import api_v1_router
 # from src.presentation.api.rest.error_handling import setup_exception_handlers
-# from src.presentation.api.rest.v1.routers import api_v1_router
 
 setup_logging()
 logger = structlog.get_logger(__name__)
@@ -64,7 +64,7 @@ def create_app() -> FastAPI:
     setup_dishka(container, app)
 
     # setup_exception_handlers(app)
-    # app.include_router(api_v1_router, prefix="/api")
+    app.include_router(api_v1_router, prefix="/api")
 
     return app
 
