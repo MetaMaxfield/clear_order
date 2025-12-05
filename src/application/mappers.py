@@ -7,7 +7,7 @@ from src.application.dtos.order import OrderDTO
 
 @final
 @dataclass(frozen=True, slots=True)
-class ArtifactMapper(DtoEntityMapperProtocol):
+class OrderDtoEntityMapper(DtoEntityMapperProtocol):
     """Mapper for converting between Domain Entities and Application DTOs.
 
     This mapper is part of the Application layer and handles conversions between:
