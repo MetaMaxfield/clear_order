@@ -13,4 +13,5 @@ dependencies = [
     "ruff>=0.14.8",
     "sqlalchemy>=2.0.44",
     "structlog>=25.5.0",
+    "uvicorn>=0.38.0",
 ]
