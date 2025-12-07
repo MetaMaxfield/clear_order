@@ -5,7 +5,7 @@ from src.application.dtos.order import OrderDTO
 from src.domain.entities.order import OrderEntity
 
 
-class DtoEntityMapperProtocol(Protocol):
+class OrderDtoEntityMapperProtocol(Protocol):
     """Protocol for Application layer mapper (Domain Entity <-> Application DTO)."""
 
     @abstractmethod
