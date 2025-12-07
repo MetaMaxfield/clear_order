@@ -31,7 +31,7 @@ class OrderStatusResponseSchema(BaseModel):
 class OrderResponseSchema(BaseModel):
     id: UUID = Field(..., description="Unique identifier of the order")
     user_id: int = Field(..., description="Identifier of the user who placed the order")
-    items: dict = Field(..., description="List of items/products in the order")
+    items: list[dict] = Field(..., description="List of items/products in the order")
     amount: float = Field(..., description="Total amount of the order")
     created_at: datetime = Field(
         ..., description="Date and time when the order was created"
