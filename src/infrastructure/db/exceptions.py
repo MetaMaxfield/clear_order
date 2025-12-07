@@ -1,8 +1,9 @@
 from typing import final
 
 
-class RepositorySaveError(Exception):
-    """Exception raised when an error occurs during repository save operation."""
+@final
+class RepositoryGetError(Exception):
+    """Exception raised when an error occurs during repository get operation."""
 
 
 @final
