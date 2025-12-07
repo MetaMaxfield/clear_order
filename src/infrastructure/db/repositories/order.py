@@ -18,7 +18,7 @@ from src.infrastructure.db.models.order import Order
 
 @final
 @dataclass(frozen=True, slots=True, kw_only=True)
-class ArtifactRepositorySQLAlchemy(OrderRepositoryProtocol):
+class OrderRepositorySQLAlchemy(OrderRepositoryProtocol):
     session: AsyncSession
     mapper: OrderDBMapper
 
