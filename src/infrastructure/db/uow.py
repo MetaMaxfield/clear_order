@@ -1,13 +1,13 @@
-import logging
 from dataclasses import dataclass
 from typing import final
 
 from sqlalchemy.ext.asyncio import AsyncSession
+import structlog
 
 from src.application.interfaces.repositories import OrderRepositoryProtocol
 from src.application.interfaces.uow import UnitOfWorkProtocol
 
-logger = logging.getLogger(__name__)
+logger = structlog.get_logger(__name__)
 
 
 @final
