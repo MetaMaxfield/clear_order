@@ -1,15 +1,15 @@
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 
+from src.application.exceptions import OrderNotFoundError
 from src.domain.exceptions import OrderValidationError, InvalidStatusException
-from src.infrastructure.db.exceptions import RepositoryGetError
 
 
 def setup_exception_handlers(app: FastAPI) -> None:
-    @app.exception_handler(RepositoryGetError)
-    async def order_not_found_exception_handler(
+    @app.exception_handler(OrderNotFoundError)
+    async def order_not_found_error_handler(
         request: Request,
-        exc: RepositoryGetError,
+        exc: OrderNotFoundError,
     ) -> JSONResponse:
         return JSONResponse(
             status_code=status.HTTP_404_NOT_FOUND,

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, final
 import structlog
 
 from src.application.dtos.order import OrderDTO
+from src.application.exceptions import OrderNotFoundError
 from src.application.interfaces.mappers import OrderDtoEntityMapperProtocol
 
 # from src.application.interfaces.repositories import OrderRepositoryProtocol
@@ -30,4 +31,4 @@ class GetOrderFromRepoUseCase:
                 logger.info("Order found in repository", order_id=order_id)
                 return self.order_mapper.to_dto(order_entity)
             logger.info("Order not found in repository", order_id=order_id)
-            return None
+            raise OrderNotFoundError(f"Order with id '{order_id}' not found")
