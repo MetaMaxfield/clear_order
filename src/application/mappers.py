@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 from typing import final
 from src.application.interfaces.mappers import DtoEntityMapperProtocol
-from src.domain.entities.order import OrderEntity
-from src.application.dtos.order import OrderDTO
+from src.domain.entities.order import OrderEntity, OrderStatusEntity
+from src.application.dtos.order import OrderDTO, OrderStatusDTO, StatusDTO
+from src.domain.value_objects.status import Status
 
 
 @final
@@ -25,7 +26,14 @@ class OrderDtoEntityMapper(DtoEntityMapperProtocol):
             items=entity.items,
             amount=entity.amount,
             created_at=entity.created_at,
-            statuses=entity.statuses,
+            statuses=[
+                OrderStatusDTO(
+                    id=order_entity.id,
+                    order_id=order_entity.order_id,
+                    status=StatusDTO(value=order_entity.status.value),
+                )
+                for order_entity in entity.statuses
+            ],
         )
 
     def to_entity(self, dto: OrderDTO) -> OrderEntity:
@@ -36,5 +44,12 @@ class OrderDtoEntityMapper(DtoEntityMapperProtocol):
             items=dto.items,
             amount=dto.amount,
             created_at=dto.created_at,
-            statuses=dto.statuses,
+            statuses=[
+                OrderStatusEntity(
+                    id=status_dto.id,
+                    order_id=status_dto.order_id,
+                    status=Status(value=status_dto.status.value),
+                )
+                for status_dto in dto.statuses
+            ],
         )
