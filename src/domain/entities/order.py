@@ -13,6 +13,7 @@ class OrderStatusEntity:
     id: int
     order_id: UUID
     status: Status
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
 @final

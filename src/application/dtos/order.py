@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-import datetime
+from datetime import UTC, datetime
 from typing import Literal, final
 from uuid import UUID
 
@@ -16,6 +16,7 @@ class OrderStatusDTO:
     id: int
     order_id: UUID
     status: StatusDTO
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
 @final

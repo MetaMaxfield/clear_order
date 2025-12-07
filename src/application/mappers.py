@@ -31,6 +31,7 @@ class OrderDtoEntityMapper(OrderDtoEntityMapperProtocol):
                     id=order_entity.id,
                     order_id=order_entity.order_id,
                     status=StatusDTO(value=order_entity.status.value),
+                    created_at=order_entity.created_at,
                 )
                 for order_entity in entity.statuses
             ],
@@ -49,6 +50,7 @@ class OrderDtoEntityMapper(OrderDtoEntityMapperProtocol):
                     id=status_dto.id,
                     order_id=status_dto.order_id,
                     status=Status(value=status_dto.status.value),
+                    created_at=status_dto.created_at,
                 )
                 for status_dto in dto.statuses
             ],
