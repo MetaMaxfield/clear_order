@@ -5,6 +5,7 @@ from uuid import UUID
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
+from sqlalchemy.orm import selectinload
 
 from src.application.interfaces.repositories import OrderRepositoryProtocol
 from src.domain.entities.order import OrderEntity
@@ -24,7 +25,11 @@ class OrderRepositorySQLAlchemy(OrderRepositoryProtocol):
 
     async def get_by_id(self, id: str | UUID) -> OrderEntity | None:
         try:
-            stmt = select(Order).where(Order.inventory_id == id)
+            stmt = (
+                select(Order)
+                .where(Order.inventory_id == id)
+                .options(selectinload(Order.statuses))
+            )
             result = await self.session.execute(stmt)
             order_model = result.scalar_one_or_none()
             if order_model is None:
