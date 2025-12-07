@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from typing import final
-from src.application.interfaces.mappers import DtoEntityMapperProtocol
+from src.application.interfaces.mappers import OrderDtoEntityMapperProtocol
 from src.domain.entities.order import OrderEntity, OrderStatusEntity
 from src.application.dtos.order import OrderDTO, OrderStatusDTO, StatusDTO
 from src.domain.value_objects.status import Status
@@ -8,7 +8,7 @@ from src.domain.value_objects.status import Status
 
 @final
 @dataclass(frozen=True, slots=True)
-class OrderDtoEntityMapper(DtoEntityMapperProtocol):
+class OrderDtoEntityMapper(OrderDtoEntityMapperProtocol):
     """Mapper for converting between Domain Entities and Application DTOs.
 
     This mapper is part of the Application layer and handles conversions between:
