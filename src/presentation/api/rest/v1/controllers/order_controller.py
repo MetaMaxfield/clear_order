@@ -5,7 +5,6 @@ from fastapi import APIRouter, Path
 
 from src.application.use_cases.get_artifact_from_repo import GetOrderFromRepoUseCase
 from src.presentation.api.rest.v1.mappers.order_mapper import OrderPresentationMapper
-from src.presentation.api.rest.v1.schemas import ArtifactResponseSchema
 from src.presentation.api.rest.v1.schemas.respones import OrderResponseSchema
 
 
@@ -29,6 +28,6 @@ async def get_order(
     id: UUID = Path(..., description="Order UUID"),
     use_case: FromDishka[GetOrderFromRepoUseCase] = None,
     presentation_mapper: FromDishka[OrderPresentationMapper] = None,
-) -> ArtifactResponseSchema:
+) -> OrderResponseSchema:
     order_dto = await use_case(str(id))
     return presentation_mapper.to_response(order_dto)
