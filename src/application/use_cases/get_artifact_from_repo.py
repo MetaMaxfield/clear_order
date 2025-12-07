@@ -23,9 +23,9 @@ class GetOrderFromRepoUseCase:
 
     async def __call__(self, order_id: str) -> OrderDTO | None:
         async with self.uow:
-            order_entity: (
-                OrderEntity | None
-            ) = await self.uow.repository.get_by_order_id(order_id)
+            order_entity: OrderEntity | None = await self.uow.repository.get_by_id(
+                order_id
+            )
             if order_entity:
                 logger.info("Order found in repository", order_id=order_id)
                 return self.order_mapper.to_dto(order_entity)
